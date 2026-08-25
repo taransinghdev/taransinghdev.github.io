@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Taranjeet Singh | Software Developer</title>
+
+    <meta name="description"
+          content="Taranjeet Singh - Software Developer specializing in Java, Android, Python, SQL and modern software development.">
+
+    <meta name="keywords"
+          content="Taranjeet Singh, Software Developer, Android Developer, Java Developer, Python Developer">
+
+    <meta name="author" content="Taranjeet Singh">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080b12;
+            color: #f5f7fa;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(8, 11, 18, 0.88);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .nav-container {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .logo span {
+            color: #7c5cff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #b8becb;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 90px;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(124,92,255,.18), transparent 30%),
+                radial-gradient(circle at 20% 80%, rgba(0,190,255,.10), transparent 30%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .small-title {
+            color: #8e96a8;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 7vw, 82px);
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: -3px;
+        }
+
+        .hero h1 span {
+            color: #8b6cff;
+        }
+
+        .hero h2 {
+            color: #c2c8d4;
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #929aaa;
+            max-width: 620px;
+            font-size: 17px;
+            margin-bottom: 32px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 23px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,.12);
+            font-weight: 600;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            background: #7c5cff;
+            border-color: #7c5cff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(124,92,255,.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,.06);
+            transform: translateY(-3px);
+        }
+
+        /* PROFILE PHOTO */
+
+        .photo-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+
+        .photo-card {
+            position: relative;
+            width: 330px;
+            height: 390px;
+            border-radius: 28px;
+            padding: 8px;
+            background: linear-gradient(145deg, #7c5cff, #00c6ff);
+            box-shadow: 0 30px 80px rgba(0,0,0,.5);
+            transform: rotate(2deg);
+            transition: .4s;
+        }
+
+        .photo-card:hover {
+            transform: rotate(0deg) translateY(-8px);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 22px;
+            display: block;
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 110px 0;
+        }
+
+        .section-title {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .section-title span {
+            color: #7c5cff;
+        }
+
+        .section-subtitle {
+            color: #858d9e;
+            margin-bottom: 45px;
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .about-text {
+            color: #a4abba;
+            font-size: 16px;
+        }
+
+        .about-card {
+            background: rgba(255,255,255,.035);
+            border: 1px solid rgba(255,255,255,.08);
+            padding: 28px;
+            border-radius: 18px;
+        }
+
+        .about-card h3 {
+            margin-bottom: 18px;
+        }
+
+        .about-card p {
+            color: #929aaa;
+            margin-bottom: 10px;
+        }
+
+        /* SKILLS */
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            padding: 12px 18px;
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 10px;
+            color: #c8ced9;
+            transition: .3s;
+        }
+
+        .skill:hover {
+            transform: translateY(-4px);
+            border-color: #7c5cff;
+        }
+
+        /* PROJECT */
+
+        .project-card {
+            background: linear-gradient(145deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 22px;
+            padding: 32px;
+            max-width: 800px;
+            transition: .35s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(124,92,255,.6);
+            box-shadow: 0 20px 60px rgba(0,0,0,.25);
+        }
+
+        .project-card h3 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: #949cab;
+            margin-bottom: 20px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .tag {
+            font-size: 12px;
+            padding: 7px 11px;
+            border-radius: 7px;
+            background: rgba(124,92,255,.12);
+            color: #b9aaff;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            text-align: center;
+            padding: 55px 25px;
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at center, rgba(124,92,255,.15), transparent 60%),
+                rgba(255,255,255,.025);
+            border: 1px solid rgba(255,255,255,.08);
+        }
+
+        .contact-box p {
+            color: #929aaa;
+            max-width: 600px;
+            margin: 12px auto 28px;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px 0;
+            border-top: 1px solid rgba(255,255,255,.07);
+            text-align: center;
+            color: #666e7d;
+            font-size: 13px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 800px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 130px;
+                padding-bottom: 70px;
+            }
+
+            .hero h1 {
+                font-size: 55px;
+            }
+
+            .photo-wrapper {
+                margin-top: 20px;
+            }
+
+            .photo-card {
+                width: 280px;
+                height: 340px;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="container nav-container">
+
+        <div class="logo">
+            Taranjeet<span>.</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </div>
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+    <div class="container hero-grid">
+
+        <div>
+
+            <div class="small-title">
+                Hello, I'm
+            </div>
+
+            <h1>
+                Taranjeet<br>
+                <span>Singh.</span>
+            </h1>
+
+            <h2>
+                Software Developer
+            </h2>
+
+            <p>
+                I build modern software experiences with Java,
+                Android, Python and SQL. Passionate about creating
+                useful applications and continuously improving my
+                development skills.
+            </p>
+
+            <div class="buttons">
+
+                <a class="btn btn-primary"
+                   href="#projects">
+                    View My Work
+                </a>
+
+                <a class="btn btn-secondary"
+                   href="#contact">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="photo-wrapper">
+
+            <div class="photo-card">
+
+                <img
+                    src="https://github.com/taransinghdev.png"
+                    alt="Taranjeet Singh - Software Developer">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            About <span>Me</span>
+        </h2>
+
+        <p class="section-subtitle">
+            A little about my journey and what I do.
+        </p>
+
+        <div class="about-grid">
+
+            <div class="about-text">
+
+                <p>
+                    I'm Taranjeet Singh, a Software Development
+                    graduate passionate about building practical
+                    and user-friendly applications.
+                </p>
+
+                <br>
+
+                <p>
+                    My main interests include Android development,
+                    Java, Python, databases and backend fundamentals.
+                    I enjoy turning ideas into real-world software
+                    projects.
+                </p>
+
+            </div>
+
+
+            <div class="about-card">
+
+                <h3>Education</h3>
+
+                <p>
+                    <strong>B.Voc Software Development</strong>
+                </p>
+
+                <p>
+                    Gujarat Technological University
+                </p>
+
+                <p>
+                    Software Development • 2026
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            My <span>Skills</span>
+        </h2>
+
+        <p class="section-subtitle">
+            Technologies and tools I work with.
+        </p>
+
+        <div class="skills">
+
+            <div class="skill">Java</div>
+            <div class="skill">Android Development</div>
+            <div class="skill">XML</div>
+            <div class="skill">Python</div>
+            <div class="skill">SQL</div>
+            <div class="skill">Firebase</div>
+            <div class="skill">Git & GitHub</div>
+            <div class="skill">REST APIs</div>
+            <div class="skill">UI/UX</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Featured <span>Project</span>
+        </h2>
+
+        <p class="section-subtitle">
+            Something I've built.
+        </p>
+
+
+        <div class="project-card">
+
+            <h3>ElectroKart</h3>
+
+            <p>
+                An electronics shopping Android application
+                developed using Java, XML and Firebase.
+                The project focuses on creating a modern
+                shopping experience with authentication,
+                product categories and cart functionality.
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">Java</span>
+                <span class="tag">Android</span>
+                <span class="tag">XML</span>
+                <span class="tag">Firebase</span>
+                <span class="tag">Firestore</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="contact-box">
+
+            <h2 class="section-title">
+                Let's <span>Connect</span>
+            </h2>
+
+            <p>
+                Interested in working together or discussing
+                software development opportunities?
+                Feel free to connect with me.
+            </p>
+
+            <div class="socials">
+
+                <a class="btn btn-primary"
+                   href="https://github.com/taransinghdev"
+                   target="_blank">
+                    GitHub
+                </a>
+
+                <a class="btn btn-secondary"
+                   href="https://www.linkedin.com/in/taranjeet-singh-8133502b2/"
+                   target="_blank">
+                    LinkedIn
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 Taranjeet Singh. All rights reserved.
+
+</footer>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Taranjeet Singh | Software Developer</title>
+
+    <meta name="description"
+          content="Taranjeet Singh - Software Developer specializing in Java, Android, Python, SQL and modern software development.">
+
+    <meta name="keywords"
+          content="Taranjeet Singh, Software Developer, Android Developer, Java Developer, Python Developer">
+
+    <meta name="author" content="Taranjeet Singh">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080b12;
+            color: #f5f7fa;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(8, 11, 18, 0.88);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .nav-container {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .logo span {
+            color: #7c5cff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #b8becb;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 90px;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(124,92,255,.18), transparent 30%),
+                radial-gradient(circle at 20% 80%, rgba(0,190,255,.10), transparent 30%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .small-title {
+            color: #8e96a8;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 7vw, 82px);
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: -3px;
+        }
+
+        .hero h1 span {
+            color: #8b6cff;
+        }
+
+        .hero h2 {
+            color: #c2c8d4;
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #929aaa;
+            max-width: 620px;
+            font-size: 17px;
+            margin-bottom: 32px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 23px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,.12);
+            font-weight: 600;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            background: #7c5cff;
+            border-color: #7c5cff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(124,92,255,.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,.06);
+            transform: translateY(-3px);
+        }
+
+        /* PROFILE PHOTO */
+
+        .photo-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+
+        .photo-card {
+            position: relative;
+            width: 330px;
+            height: 390px;
+            border-radius: 28px;
+            padding: 8px;
+            background: linear-gradient(145deg, #7c5cff, #00c6ff);
+            box-shadow: 0 30px 80px rgba(0,0,0,.5);
+            transform: rotate(2deg);
+            transition: .4s;
+        }
+
+        .photo-card:hover {
+            transform: rotate(0deg) translateY(-8px);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 22px;
+            display: block;
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 110px 0;
+        }
+
+        .section-title {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .section-title span {
+            color: #7c5cff;
+        }
+
+        .section-subtitle {
+            color: #858d9e;
+            margin-bottom: 45px;
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .about-text {
+            color: #a4abba;
+            font-size: 16px;
+        }
+
+        .about-card {
+            background: rgba(255,255,255,.035);
+            border: 1px solid rgba(255,255,255,.08);
+            padding: 28px;
+            border-radius: 18px;
+        }
+
+        .about-card h3 {
+            margin-bottom: 18px;
+        }
+
+        .about-card p {
+            color: #929aaa;
+            margin-bottom: 10px;
+        }
+
+        /* SKILLS */
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            padding: 12px 18px;
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 10px;
+            color: #c8ced9;
+            transition: .3s;
+        }
+
+        .skill:hover {
+            transform: translateY(-4px);
+            border-color: #7c5cff;
+        }
+
+        /* PROJECT */
+
+        .project-card {
+            background: linear-gradient(145deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 22px;
+            padding: 32px;
+            max-width: 800px;
+            transition: .35s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(124,92,255,.6);
+            box-shadow: 0 20px 60px rgba(0,0,0,.25);
+        }
+
+        .project-card h3 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: #949cab;
+            margin-bottom: 20px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .tag {
+            font-size: 12px;
+            padding: 7px 11px;
+            border-radius: 7px;
+            background: rgba(124,92,255,.12);
+            color: #b9aaff;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            text-align: center;
+            padding: 55px 25px;
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at center, rgba(124,92,255,.15), transparent 60%),
+                rgba(255,255,255,.025);
+            border: 1px solid rgba(255,255,255,.08);
+        }
+
+        .contact-box p {
+            color: #929aaa;
+            max-width: 600px;
+            margin: 12px auto 28px;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px 0;
+            border-top: 1px solid rgba(255,255,255,.07);
+            text-align: center;
+            color: #666e7d;
+            font-size: 13px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 800px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 130px;
+                padding-bottom: 70px;
+            }
+
+            .hero h1 {
+                font-size: 55px;
+            }
+
+            .photo-wrapper {
+                margin-top: 20px;
+            }
+
+            .photo-card {
+                width: 280px;
+                height: 340px;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="container nav-container">
+
+        <div class="logo">
+            Taranjeet<span>.</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </div>
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+    <div class="container hero-grid">
+
+        <div>
+
+            <div class="small-title">
+                Hello, I'm
+            </div>
+
+            <h1>
+                Taranjeet<br>
+                <span>Singh.</span>
+            </h1>
+
+            <h2>
+                Software Developer
+            </h2>
+
+            <p>
+                I build modern software experiences with Java,
+                Android, Python and SQL. Passionate about creating
+                useful applications and continuously improving my
+                development skills.
+            </p>
+
+            <div class="buttons">
+
+                <a class="btn btn-primary"
+                   href="#projects">
+                    View My Work
+                </a>
+
+                <a class="btn btn-secondary"
+                   href="#contact">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="photo-wrapper">
+
+            <div class="photo-card">
+
+                <img
+                    src="https://github.com/taransinghdev.png"
+                    alt="Taranjeet Singh - Software Developer">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            About <span>Me</span>
+        </h2>
+
+        <p class="section-subtitle">
+            A little about my journey and what I do.
+        </p>
+
+        <div class="about-grid">
+
+            <div class="about-text">
+
+                <p>
+                    I'm Taranjeet Singh, a Software Development
+                    graduate passionate about building practical
+                    and user-friendly applications.
+                </p>
+
+                <br>
+
+                <p>
+                    My main interests include Android development,
+                    Java, Python, databases and backend fundamentals.
+                    I enjoy turning ideas into real-world software
+                    projects.
+                </p>
+
+            </div>
+
+
+            <div class="about-card">
+
+                <h3>Education</h3>
+
+                <p>
+                    <strong>B.Voc Software Development</strong>
+                </p>
+
+                <p>
+                    Gujarat Technological University
+                </p>
+
+                <p>
+                    Software Development • 2026
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            My <span>Skills</span>
+        </h2>
+
+        <p class="section-subtitle">
+            Technologies and tools I work with.
+        </p>
+
+        <div class="skills">
+
+            <div class="skill">Java</div>
+            <div class="skill">Android Development</div>
+            <div class="skill">XML</div>
+            <div class="skill">Python</div>
+            <div class="skill">SQL</div>
+            <div class="skill">Firebase</div>
+            <div class="skill">Git & GitHub</div>
+            <div class="skill">REST APIs</div>
+            <div class="skill">UI/UX</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Featured <span>Project</span>
+        </h2>
+
+        <p class="section-subtitle">
+            Something I've built.
+        </p>
+
+
+        <div class="project-card">
+
+            <h3>ElectroKart</h3>
+
+            <p>
+                An electronics shopping Android application
+                developed using Java, XML and Firebase.
+                The project focuses on creating a modern
+                shopping experience with authentication,
+                product categories and cart functionality.
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">Java</span>
+                <span class="tag">Android</span>
+                <span class="tag">XML</span>
+                <span class="tag">Firebase</span>
+                <span class="tag">Firestore</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="contact-box">
+
+            <h2 class="section-title">
+                Let's <span>Connect</span>
+            </h2>
+
+            <p>
+                Interested in working together or discussing
+                software development opportunities?
+                Feel free to connect with me.
+            </p>
+
+            <div class="socials">
+
+                <a class="btn btn-primary"
+                   href="https://github.com/taransinghdev"
+                   target="_blank">
+                    GitHub
+                </a>
+
+                <a class="btn btn-secondary"
+                   href="https://www.linkedin.com/in/taranjeet-singh-8133502b2/"
+                   target="_blank">
+                    LinkedIn
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 Taranjeet Singh. All rights reserved.
+
+</footer>
+
+</body>
+</html>
